@@ -1,0 +1,10 @@
+streamlit>=1.31.0
+demucs>=4.0.0
+rvc-python>=0.1.5
+yt-dlp>=2024.1.0
+torch>=2.1.0
+torchaudio>=2.1.0
+pydub>=0.25.1
+python-dotenv>=1.0.0
+soundfile>=0.12.1
+numpy>=1.24.0
