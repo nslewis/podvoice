@@ -21,9 +21,11 @@ def separate_vocals(audio_path: str, output_dir: str) -> dict:
     if sr != model.samplerate:
         wav = torchaudio.transforms.Resample(sr, model.samplerate)(wav)
 
-    # Apply the model
+    # Apply the model (use GPU if available)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model.to(device)
     with torch.no_grad():
-        sources = apply_model(model, wav[None], device="cpu")[0]
+        sources = apply_model(model, wav[None], device=device)[0]
 
     # Get source names
     sources_list = sources
